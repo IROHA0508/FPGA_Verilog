@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 
-module tb_fork_join();
+module tb_fork_join ();
     initial begin 
         #1 $display("%t : start fork - join_none", $time);
 
@@ -16,7 +16,7 @@ module tb_fork_join();
     task A_thread();
         $display("%t : A thread", $time);
     endtask
-    
+
     task B_thread();
         $display("%t : B thread", $time);
     endtask

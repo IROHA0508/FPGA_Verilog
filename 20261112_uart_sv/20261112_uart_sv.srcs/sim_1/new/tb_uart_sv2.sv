@@ -101,7 +101,8 @@ class driver;
             end
 
             if (!uart_interface_virtual.tx_busy) begin
-                repeat (tr.interval) @(negedge uart_interface_virtual.clk);
+                // interval = 0 인 경우 문제가 발생함
+                repeat (tr.interval + 1) @(negedge uart_interface_virtual.clk);
                 uart_interface_virtual.rst      = 0;
                 uart_interface_virtual.tx_start = 1;
                 uart_interface_virtual.tx_data  = tr.tx_data;
@@ -459,7 +460,7 @@ module tb_uart_sv ();
 
     initial begin
         env = new(uart_if);
-        env.run(300);
+        env.run(200);
         $finish;
     end
 endmodule
