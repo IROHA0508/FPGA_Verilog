@@ -44,4 +44,45 @@ module data_mem #(
             endcase
         end
     end
+
+    // Load
+    always_comb begin 
+        data_rdata = 32'd0;
+        case(itype)
+            3'b000: begin   // LB
+                data_rdata = {
+                    {24{data_ram[data_addr][7]}},
+                    data_ram[data_addr]
+                };
+            end
+            3'b010: begin   // LW
+                data_rdata = {
+                    data_ram[data_addr+3],
+                    data_ram[data_addr+2],
+                    data_ram[data_addr+1],
+                    data_ram[data_addr]
+                };
+            end
+            3'b100: begin   // LBU
+                data_rdata = {
+                    {24'd0},
+                    data_ram[data_addr]
+                };
+            end
+            3'b001: begin   // LH
+                data_rdata = {
+                    {16{data_ram[data_addr][7]}},
+                    data_ram[data_addr+1],
+                    data_ram[data_addr]
+                };
+            end
+            3'b101: begin   // LHU
+                data_rdata = {
+                    {16'd0},
+                    data_ram[data_addr+1],
+                    data_ram[data_addr]
+                };
+            end
+        endcase
+    end
 endmodule

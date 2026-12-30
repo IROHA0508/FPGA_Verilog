@@ -24,6 +24,7 @@ module rv32i (
         .inst_addr (inst_addr),
         .data_addr (data_addr),
         .data_wdata(data_wdata),
+        .data_rdata(data_rdata),
         .itype     (itype),
         .data_we   (data_we)
     );

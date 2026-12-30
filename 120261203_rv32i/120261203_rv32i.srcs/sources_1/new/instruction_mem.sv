@@ -25,5 +25,9 @@ module instruction_mem (
         // S type
         // M[x3 + 9] =  x11
         inst_rom[6] = 32'h00B1A4A3;
+
+        // IL type
+        //rd = M[rs1 + imm][31:0]
+        inst_rom[7] = 32'h0091A603;
     end
 endmodule
